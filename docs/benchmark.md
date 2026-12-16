@@ -12,13 +12,19 @@ We measured this fixture alongside a separate fixture, using all three inspector
 
 On attempt 46, Unity stopped responding during setup, before any timings were collected. We retried with the same configuration and order. The analysis includes all 100 successful launches; no timing samples were discarded. First-draw results pool the first, second and third inspector positions.
 
+<div class="benchmark-table" role="region" aria-label="Measurement results" tabindex="0" markdown="block">
+
 <!-- timings -->
+
 | Fixture | Inspector | Open after warmup | One repaint | First draw · fixture measured first | First draw · fixture measured second | Deferred build | Condition check |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | All 240 fields shown | BoiledInspector | 20.28 (19.67–21.17) | 0.39 (0.36–0.42) | 105.34 (77.19–300.71) | 21.79 (20.63–22.71) | 33.79 (31.52–37.09) | 0.04745 (0.04539–0.04932) |
 | All 240 fields shown | Paid asset | 42.90 (40.84–46.29) | 7.70 (7.34–8.07) | 242.02 (232.65–447.60) | 44.77 (42.70–48.25) | N/A | N/A |
 | All 240 fields shown | Open-source | 139.02 (134.30–145.43) | 1.28 (1.20–1.34) | 230.41 (180.37–438.03) | 148.53 (140.28–154.87) | N/A | N/A |
+
 <!-- /timings -->
+
+</div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/benchmark-first-show-dark.svg">

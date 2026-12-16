@@ -102,7 +102,10 @@ pre :is(.s, .s2, .mi, .mf) { color: var(--value); }
 table { inline-size: 100%; border-collapse: collapse; font-size: .925rem; }
 th, td { padding: .42em .54em; border: 1px solid var(--border); vertical-align: top; }
 th { text-align: start; background: var(--panel); }
-.page-benchmark td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.benchmark-table { overflow-x: auto; max-inline-size: 100%; }
+.benchmark-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.benchmark-table table { min-inline-size: 48rem; }
+.benchmark-table td:nth-child(n + 3) { font-variant-numeric: tabular-nums; }
 img { display: block; max-inline-size: 100%; block-size: auto; }
 .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; padding: .5rem; background: var(--surface); }
 .skip:not(:focus) { clip-path: inset(50%); }
