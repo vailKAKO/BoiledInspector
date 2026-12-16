@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="365" viewBox="0 0 560 365" xml:lang="en" role="img" aria-labelledby="chart-title chart-desc" font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="chart-title">Open after warmup</title>
+<desc id="chart-desc">Bar: median · Whisker: P10–P90 (ms); All 240 fields shown; BoiledInspector: 20.28 (19.67–21.17); Paid asset: 42.90 (40.84–46.29); Open-source: 139.02 (134.30–145.43); Unity 6000.3.11f1 · M2 Max · n=100; Synchronous draw · Deferred build excluded</desc>
+<rect x="0.5" y="0.5" width="559" height="364" rx="14" fill="#111b27" stroke="#344658"/>
+<text x="22" y="39" font-size="27" text-anchor="start" fill="#f4f8fb" font-weight="700">Open after warmup</text>
+<text x="22" y="70" font-size="18" text-anchor="start" fill="#c0cedd" font-weight="400">Bar: median · Whisker: P10–P90 (ms)</text>
+<line x1="22" x2="538" y1="90" y2="90" stroke="#344658" stroke-width="1"/>
+<text x="22" y="123" font-size="20" text-anchor="start" fill="#f4f8fb" font-weight="600">All 240 fields shown</text>
+<line x1="188.0000" x2="188.0000" y1="139" y2="246" stroke="#344658" stroke-width="1"/>
+<line x1="248.7500" x2="248.7500" y1="139" y2="246" stroke="#344658" stroke-width="1"/>
+<line x1="309.5000" x2="309.5000" y1="139" y2="246" stroke="#344658" stroke-width="1"/>
+<line x1="370.2500" x2="370.2500" y1="139" y2="246" stroke="#344658" stroke-width="1"/>
+<line x1="431.0000" x2="431.0000" y1="139" y2="246" stroke="#344658" stroke-width="1"/>
+<text x="22" y="162" font-size="19" text-anchor="start" fill="#5ee5cb" font-weight="600">BoiledInspector</text>
+<line x1="22" x2="538" y1="172" y2="172" stroke="#344658" stroke-width="1"/>
+<rect class="median" x="188" y="145" width="32.8495" height="20" rx="7.0000" fill="#5ee5cb" fill-opacity="0.32"/>
+<line x1="219.8678" x2="222.2991" y1="155" y2="155" stroke="#f4f8fb" stroke-width="2.5"/>
+<line x1="219.8678" x2="219.8678" y1="150" y2="160" stroke="#f4f8fb" stroke-width="2"/>
+<line x1="222.2991" x2="222.2991" y1="150" y2="160" stroke="#f4f8fb" stroke-width="2"/>
+<text x="234.2991" y="162" font-size="20" text-anchor="start" fill="#5ee5cb" font-weight="700">20.28</text>
+<text x="22" y="199" font-size="19" text-anchor="start" fill="#f4f8fb" font-weight="400">Paid asset</text>
+<line x1="22" x2="538" y1="209" y2="209" stroke="#344658" stroke-width="1"/>
+<rect class="median" x="188" y="182" width="69.4980" height="20" rx="7.0000" fill="#a6b8cb" fill-opacity="0.32"/>
+<line x1="254.1670" x2="262.9890" y1="192" y2="192" stroke="#f4f8fb" stroke-width="2.5"/>
+<line x1="254.1670" x2="254.1670" y1="187" y2="197" stroke="#f4f8fb" stroke-width="2"/>
+<line x1="262.9890" x2="262.9890" y1="187" y2="197" stroke="#f4f8fb" stroke-width="2"/>
+<text x="274.989" y="199" font-size="20" text-anchor="start" fill="#f4f8fb" font-weight="700">42.90</text>
+<text x="22" y="236" font-size="19" text-anchor="start" fill="#f4f8fb" font-weight="400">Open-source</text>
+<line x1="22" x2="538" y1="246" y2="246" stroke="#344658" stroke-width="1"/>
+<rect class="median" x="188" y="219" width="225.2059" height="20" rx="7.0000" fill="#a6b8cb" fill-opacity="0.32"/>
+<line x1="405.5689" x2="423.5903" y1="229" y2="229" stroke="#f4f8fb" stroke-width="2.5"/>
+<line x1="405.5689" x2="405.5689" y1="224" y2="234" stroke="#f4f8fb" stroke-width="2"/>
+<line x1="423.5903" x2="423.5903" y1="224" y2="234" stroke="#f4f8fb" stroke-width="2"/>
+<text x="435.5903" y="236" font-size="20" text-anchor="start" fill="#f4f8fb" font-weight="700">139.02</text>
+<text x="188" y="268" font-size="17" text-anchor="middle" fill="#c0cedd" font-weight="400">0</text>
+<text x="309.5" y="268" font-size="17" text-anchor="middle" fill="#c0cedd" font-weight="400">75</text>
+<text x="431" y="268" font-size="17" text-anchor="middle" fill="#c0cedd" font-weight="400">150</text>
+<text x="538" y="70" font-size="15" text-anchor="end" fill="#c0cedd" font-weight="400">Lower is better</text>
+<line x1="22" x2="538" y1="291" y2="291" stroke="#344658" stroke-width="1"/>
+<text x="22" y="318" font-size="18" text-anchor="start" fill="#c0cedd" font-weight="600">Unity 6000.3.11f1 · M2 Max · n=100</text>
+<text x="22" y="345" font-size="18" text-anchor="start" fill="#c0cedd" font-weight="400">Synchronous draw · Deferred build excluded</text>
+</svg>

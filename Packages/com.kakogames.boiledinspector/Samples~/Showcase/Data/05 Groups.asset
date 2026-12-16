@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb504e25a2a4ddd995b25d79c57c24a, type: 3}
+  m_Name: 05 Groups
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.GroupsPage
+  inABox: first
+  alsoInTheBox: 2
+  underACentredLabel: 0.5
+  foldedAway: 1
+  untilOpened: 2
+  visibleAtOnce: 'expanded: true'
+  ownedByTheTitle: 3
+  soIsThis: 4
+  x: 1
+  y: 2
+  z: 3
+  portrait: {fileID: 0}
+  characterName: Ember
+  rank: 2
+  level: 42
+  motto: 'The left column is 120 pixels wide;
+
+    this one takes the rest.'
+  strength: 5
+  agility: 7
+  notes: On the second tab.
+  drops: On the third tab.
+  useLimits: 1
+  lowerLimit: 0
+  upperLimit: 1
+  outer: BoxGroup("Nested")
+  left: 1
+  right: 2
+  inner: FoldoutGroup("Nested/More")

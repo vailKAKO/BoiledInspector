@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaadbd68bdd94441a0337cc71f1c9df0, type: 3}
+  m_Name: 07 Tables
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.TablesPage
+  enemies:
+  - name: Goblin
+    level: 2
+    tier: 0
+    health: 80
+    dropRate: 0.4
+    notesOnlyInTheListView: HideInTables
+  - name: Ember Imp
+    level: 5
+    tier: 1
+    health: 140
+    dropRate: 0.25
+    notesOnlyInTheListView: HideInTables
+  - name: Frost Golem
+    level: 9
+    tier: 2
+    health: 320
+    dropRate: 0.1
+    notesOnlyInTheListView: HideInTables
+  - name: Storm Drake
+    level: 14
+    tier: 3
+    health: 900
+    dropRate: 0.02
+    notesOnlyInTheListView: HideInTables
+  shop:
+  - name: Potion
+    price: 50
+    stackable: 1
+  - name: Ether
+    price: 120
+    stackable: 1
+  - name: Iron Sword
+    price: 400
+    stackable: 0
+  - name: Oak Bow
+    price: 380
+    stackable: 0
+  - name: Leather Cap
+    price: 90
+    stackable: 0
+  - name: Chain Mail
+    price: 650
+    stackable: 0
+  - name: Antidote
+    price: 30
+    stackable: 1
+  - name: Torch
+    price: 10
+    stackable: 1
+  - name: Rope
+    price: 25
+    stackable: 1
+  - name: Silver Ring
+    price: 1200
+    stackable: 0
+  - name: Map
+    price: 75
+    stackable: 0
+  - name: Tent
+    price: 300
+    stackable: 0
+  multipliers:
+    entries:
+    - Key: Attack
+      Value: 1.2
+    - Key: Defence
+      Value: 0.9
+    - Key: Speed
+      Value: 1
+  unlocked:
+    items:
+    - Dash
+    - Double jump
+  gravityOverride:
+    hasValue: 1
+    value: 9.81
+  reward:
+    Item1: Gold
+    Item2: 100
+  spawn:
+    Item1: 1
+    Item2: {x: 1, y: 2, z: 3}
+    Item3: {fileID: 0}
+  checkpoints:
+  - Item1: Start
+    Item2: 0
+  - Item1: Bridge
+    Item2: 12.5
+  - Item1: Finish
+    Item2: 30

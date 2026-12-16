@@ -1,0 +1,30 @@
+{
+  "name": "com.kakogames.boiledinspector",
+  "displayName": "BoiledInspector",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Attribute-driven inspector for Unity, built on UI Toolkit. Groups, conditions, tables, searchable dropdowns, buttons and more, declared with attributes on your fields and methods.",
+  "keywords": [
+    "inspector",
+    "editor",
+    "attributes",
+    "ui toolkit",
+    "property drawer"
+  ],
+  "author": {
+    "name": "Kako no Nikomi",
+    "url": "https://github.com/vailKAKO"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vailKAKO/BoiledInspector.git"
+  },
+  "samples": [
+    {
+      "displayName": "Showcase",
+      "description": "Every attribute on twelve pages, in a window and as assets, plus a prefab for the attributes that depend on prefab context. The source of each page is the example to copy from.",
+      "path": "Samples~/Showcase"
+    }
+  ]
+}

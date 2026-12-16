@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f031336867a54761a602b308c0dfcd1b, type: 3}
+  m_Name: 12 Serialization
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.SerializationPage
+  kSerializedData:
+    json: '{"prices":{"apple":3,"pear":5},"unlockedAreas":["forest","cave"],"bestRun":[12,"Ada"],"timeLimit":90,"spawnOverride":null,"wavesByDifficulty":[[0,[3,5]],[2,[8,13,21]]],"loadouts":{"starter":{"gold":100,"items":["sword","rope"],"stats":{"attack":4,"defence":2}}},"notesByTopic":{"intro":0}}'
+    references:
+    - {fileID: 11400000, guid: 112fee41cf2348a6a4be1388699f425d, type: 2}

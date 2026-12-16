@@ -1,0 +1,9 @@
+
+.ki-root,
+.ki-standard-text {
+    -unity-text-generator: standard;
+}
+
+.ki-light-cell--number {
+    -unity-text-generator: advanced;
+}

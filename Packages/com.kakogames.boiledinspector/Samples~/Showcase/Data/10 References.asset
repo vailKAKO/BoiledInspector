@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3402324fa1bf4fcda3234a7f5d7cfed6, type: 3}
+  m_Name: 10 References
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.ReferencesPage
+  shape:
+    rid: 6336291136279675637
+  roundShapesOnly:
+    rid: 6336291136279675638
+  pickerHiddenWhileAssigned:
+    rid: 6336291136279675639
+  shapes:
+  - rid: 6336291136279675640
+  - rid: 6336291136279675641
+  icon: {fileID: 0}
+  iconOnTheLeft: {fileID: 0}
+  prefabsOnly: {fileID: 0}
+  sceneObjectsOnly: {fileID: 0}
+  anyPage: {fileID: 11400000, guid: 7e09dd048e8f4188bbb6b19af3a6b475, type: 2}
+  oneNote: {fileID: 11400000, guid: 112fee41cf2348a6a4be1388699f425d, type: 2}
+  pagesAsAChecklist: []
+  note: {fileID: 11400000, guid: 112fee41cf2348a6a4be1388699f425d, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6336291136279675637
+      type: {class: Circle, ns: BoiledInspector.Samples, asm: Assembly-CSharp}
+      data:
+        radius: 1
+    - rid: 6336291136279675638
+      type: {class: Ellipse, ns: BoiledInspector.Samples, asm: Assembly-CSharp}
+      data:
+        radii: {x: 2, y: 1}
+    - rid: 6336291136279675639
+      type: {class: Box, ns: BoiledInspector.Samples, asm: Assembly-CSharp}
+      data:
+        size: {x: 1, y: 1}
+        rounded: 0
+        cornerRadius: 0.1
+    - rid: 6336291136279675640
+      type: {class: Circle, ns: BoiledInspector.Samples, asm: Assembly-CSharp}
+      data:
+        radius: 1
+    - rid: 6336291136279675641
+      type: {class: Box, ns: BoiledInspector.Samples, asm: Assembly-CSharp}
+      data:
+        size: {x: 1, y: 1}
+        rounded: 1
+        cornerRadius: 0.1

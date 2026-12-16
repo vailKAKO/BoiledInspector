@@ -1,0 +1,106 @@
+{%- assign stem = page.name | remove: '.md' | remove: '.html' -%}
+{%- assign suffix = '' -%}
+{%- assign locale = 'en' -%}
+{%- assign skip = 'Skip to content' -%}
+{%- assign nav_label = 'Documentation' -%}
+{%- assign search_label = 'Find an attribute by name' -%}
+{%- assign search_placeholder = 'e.g. ValueDropdown' -%}
+{%- assign search_empty = 'No matching attributes' -%}
+{%- assign search_count = 'Matches: {count}' -%}
+{%- if stem contains '.ja' -%}
+  {%- assign suffix = '.ja' -%}
+  {%- assign locale = 'ja' -%}
+  {%- assign skip = '本文へ移動' -%}
+  {%- assign nav_label = 'ドキュメント' -%}
+  {%- assign search_label = '属性名で探す' -%}
+  {%- assign search_placeholder = '例：ValueDropdown' -%}
+  {%- assign search_empty = '一致する属性がありません' -%}
+  {%- assign search_count = '{count} 件' -%}
+{%- endif -%}
+{%- assign slug = stem | remove: '.ja' -%}
+{%- assign entry = site.navigation | where: 'path', slug | first -%}
+{%- assign en_path = '/' | append: slug | append: '.html' -%}
+{%- assign ja_path = '/' | append: slug | append: '.ja.html' -%}
+{%- if slug == 'index' -%}
+  {%- assign en_path = '/' -%}
+{%- endif -%}
+{%- assign home_path = '/' -%}
+{%- if locale == 'ja' -%}
+  {%- assign home_path = '/index.ja.html' -%}
+{%- endif -%}
+{%- if locale == 'ja' -%}
+  {%- assign language_link = en_path -%}
+  {%- assign language_name = 'English' -%}
+{%- else -%}
+  {%- assign language_link = ja_path -%}
+  {%- assign language_name = '日本語' -%}
+{%- endif -%}
+{%- capture inline_language_link -%}
+<p><a href="{{ language_link | relative_url }}">{{ language_name }}</a></p>
+{%- endcapture -%}
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ entry[locale] | escape }} | BoiledInspector</title>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/branding/mark-light.svg' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/branding/mark-dark.svg' | relative_url }}" media="(prefers-color-scheme: dark)">
+  <meta property="og:site_name" content="BoiledInspector">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ entry[locale] | escape }} | BoiledInspector">
+  <meta property="og:url" content="{{ page.url | replace: '/index.html', '/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/branding/social-preview.png' | absolute_url }}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="BoiledInspector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ ja_path | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ en_path | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | replace: '/index.html', '/' | absolute_url }}">
+  {%- if slug == 'attributes' %}
+  <script src="{{ '/assets/attribute-search.js' | relative_url }}" defer></script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#content">{{ skip }}</a>
+  <header>
+    <div class="wrap header-row">
+      <a class="brand" href="{{ home_path | relative_url }}"><picture class="brand-mark">
+          <source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/branding/mark-dark.svg' | relative_url }}">
+          <img src="{{ '/assets/branding/mark-light.svg' | relative_url }}" width="33" height="32" alt="">
+        </picture><span>BoiledInspector <span class="brand-label">{{ nav_label }}</span></span></a>
+      <ul class="languages" role="list">
+        <li><a lang="ja" hreflang="ja" href="{{ ja_path | relative_url }}"{% if locale == 'ja' %} aria-current="page"{% endif %}>日本語</a></li>
+        <li><a lang="en" hreflang="en" href="{{ en_path | relative_url }}"{% if locale == 'en' %} aria-current="page"{% endif %}>English</a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <nav aria-label="{{ nav_label }}">
+      <ul class="navigation" role="list">
+        {%- for item in site.navigation %}
+          {%- assign href = '/' | append: item.path | append: suffix | append: '.html' -%}
+          {%- if item.path == 'index' -%}
+            {%- assign href = home_path -%}
+          {%- endif %}
+        <li><a href="{{ href | relative_url }}"{% if item.path == slug %} aria-current="page"{% endif %}>{{ item[locale] | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <main id="content" class="page-{{ slug | escape }}" tabindex="-1">
+      {{ content | remove_first: inline_language_link }}
+      {%- if slug == 'attributes' %}
+      <search class="attribute-search" hidden aria-labelledby="attribute-search-label" data-empty="{{ search_empty | escape }}" data-count="{{ search_count | escape }}">
+        <label id="attribute-search-label" for="attribute-query">{{ search_label }}</label>
+        <input id="attribute-query" type="search" placeholder="{{ search_placeholder | escape }}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="attribute-matches">
+        <p class="search-status" role="status"></p>
+        <ul id="attribute-matches" role="list" hidden></ul>
+      </search>
+      {%- endif %}
+    </main>
+  </div>
+</body>
+</html>

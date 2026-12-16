@@ -1,0 +1,36 @@
+title: BoiledInspector
+url: https://vailkako.github.io
+baseurl: /BoiledInspector
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+optional_front_matter:
+  remove_originals: true
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: docs
+navigation:
+  - path: index
+    en: Home
+    ja: トップ
+  - path: attributes
+    en: Attributes
+    ja: 属性一覧
+  - path: migrating
+    en: Migration
+    ja: 移行ガイド
+  - path: showcase
+    en: Showcase
+    ja: 使用例
+  - path: minigame-use-cases
+    en: Game examples
+    ja: ゲームでの使用例
+  - path: benchmark
+    en: Benchmarks
+    ja: ベンチマーク

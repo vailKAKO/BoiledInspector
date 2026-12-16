@@ -1,0 +1,17 @@
+{
+    "name": "BoiledInspector.CompileChecks",
+    "rootNamespace": "BoiledInspector.CompileChecks",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "BOILEDINSPECTOR_COMPILE_CHECKS",
+        "UNITY_EDITOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

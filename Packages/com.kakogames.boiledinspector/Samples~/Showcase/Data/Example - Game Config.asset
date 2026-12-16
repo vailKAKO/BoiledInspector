@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e27c7efa912433d984de69d41c13aef, type: 3}
+  m_Name: Example - Game Config
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.BoiledInspectorShowcase
+  displayName: Hero Config
+  targetTag: Player
+  hitLayer: 0
+  startScene: 
+  jumpHeightMeters: 1.8
+  cooldownSeconds: 0.35
+  charge: 65
+  affinity: 3
+  overrideGravity:
+    hasValue: 1
+    value: 9.81
+  enemies:
+  - Name: Goblin
+    Level: 2
+    Element: 0
+    Health: 80
+  - Name: Ember Imp
+    Level: 5
+    Element: 1
+    Health: 140
+  - Name: Frost Golem
+    Level: 9
+    Element: 2
+    Health: 320
+  statMultipliers:
+    entries: []
+  unlockedTraits:
+    items: []
+  enableSpecial: 1
+  selectedAbility: Thunder Strike
+  damageRange: {x: 20, y: 55}

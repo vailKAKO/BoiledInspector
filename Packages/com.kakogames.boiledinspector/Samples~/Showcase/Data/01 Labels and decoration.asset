@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7bad8d11014ed4860551f95173fd2a, type: 3}
+  m_Name: 01 Labels and decoration
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.LabelsAndDecorationPage
+  hp: 120
+  aLabelThatNeedsMoreRoomThanUsual: 1.5
+  noLabel: 'HideLabel: the value takes the whole row'
+  cooldown: 0.35
+  iconSize: 64
+  restThePointerOnMyLabel: 3
+  underACentredTitle: 0
+  info: 0
+  tryANegativeNumber: -1
+  details: 0
+  afterAQuote: 0
+  afterAColouredLine: 0
+  tinted: GUIColor(r, g, b)
+  tintFollowsTheValue: 80
+  spaceAboveAndBelow: 0
+  indentedOnce: 0
+  indentedTwice: 0
+  declaredHereDrawnLast: PropertyOrder(100) moved me to the end
+  whoDrawsMe: 0.5

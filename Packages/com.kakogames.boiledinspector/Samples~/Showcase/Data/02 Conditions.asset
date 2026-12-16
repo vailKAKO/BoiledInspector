@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe327910e61a4dcfbb74d8be60e7e275, type: 3}
+  m_Name: 02 Conditions
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.ConditionsPage
+  advanced: 0
+  shownWhileAdvanced: 1
+  hiddenWhileAdvanced: 2
+  difficulty: 1
+  onlyOnHard: 3
+  advancedAndNotEasy: 7
+  locked: 0
+  editableUnlessLocked: DisableIf(locked)
+  editableOnlyWhileLocked: EnableIf(locked)
+  neverEditable: ReadOnly
+  setBeforePlaying: 1
+  tuneWhilePlaying: 1
+  goneWhilePlaying: HideInPlayMode
+  onlyWhilePlaying: HideInEditorMode
+  useOverrides: 0
+  gravityOverride: 9.81
+  dragOverride: 0.1
+  usingDefaults: The defaults are in use.

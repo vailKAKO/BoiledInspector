@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="365" viewBox="0 0 560 365" xml:lang="ja" role="img" aria-labelledby="chart-title chart-desc" font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="chart-title">再描画 1 回</title>
+<desc id="chart-desc">棒：中央値　横線：P10〜P90（ms）; 240 項目すべてを表示; BoiledInspector: 0.39 (0.36–0.42); 有料アセット: 7.70 (7.34–8.07); OSS: 1.28 (1.20–1.34); Unity 6000.3.11f1 · M2 Max · n=100; 同期再描画の時間。入力の遅延は含みません。</desc>
+<rect x="0.5" y="0.5" width="559" height="364" rx="14" fill="#ffffff" stroke="#dbe3eb"/>
+<text x="22" y="39" font-size="27" text-anchor="start" fill="#142537" font-weight="700">再描画 1 回</text>
+<text x="22" y="70" font-size="18" text-anchor="start" fill="#485b6e" font-weight="400">棒：中央値　横線：P10〜P90（ms）</text>
+<line x1="22" x2="538" y1="90" y2="90" stroke="#dbe3eb" stroke-width="1"/>
+<text x="22" y="123" font-size="20" text-anchor="start" fill="#142537" font-weight="600">240 項目すべてを表示</text>
+<line x1="188.0000" x2="188.0000" y1="139" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<line x1="248.7500" x2="248.7500" y1="139" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<line x1="309.5000" x2="309.5000" y1="139" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<line x1="370.2500" x2="370.2500" y1="139" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<line x1="431.0000" x2="431.0000" y1="139" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<text x="22" y="162" font-size="19" text-anchor="start" fill="#006860" font-weight="600">BoiledInspector</text>
+<line x1="22" x2="538" y1="172" y2="172" stroke="#dbe3eb" stroke-width="1"/>
+<rect class="median" x="188" y="145" width="9.4624" height="20" rx="4.7312" fill="#006860" fill-opacity="0.32"/>
+<line x1="196.6352" x2="198.1258" y1="155" y2="155" stroke="#142537" stroke-width="2.5"/>
+<line x1="196.6352" x2="196.6352" y1="150" y2="160" stroke="#142537" stroke-width="2"/>
+<line x1="198.1258" x2="198.1258" y1="150" y2="160" stroke="#142537" stroke-width="2"/>
+<text x="210.1258" y="162" font-size="20" text-anchor="start" fill="#006860" font-weight="700">0.39</text>
+<text x="22" y="199" font-size="19" text-anchor="start" fill="#142537" font-weight="400">有料アセット</text>
+<line x1="22" x2="538" y1="209" y2="209" stroke="#dbe3eb" stroke-width="1"/>
+<rect class="median" x="188" y="182" width="186.9885" height="20" rx="7.0000" fill="#607993" fill-opacity="0.32"/>
+<line x1="366.4247" x2="384.2096" y1="192" y2="192" stroke="#142537" stroke-width="2.5"/>
+<line x1="366.4247" x2="366.4247" y1="187" y2="197" stroke="#142537" stroke-width="2"/>
+<line x1="384.2096" x2="384.2096" y1="187" y2="197" stroke="#142537" stroke-width="2"/>
+<text x="396.2096" y="199" font-size="20" text-anchor="start" fill="#142537" font-weight="700">7.70</text>
+<text x="22" y="236" font-size="19" text-anchor="start" fill="#142537" font-weight="400">OSS</text>
+<line x1="22" x2="538" y1="246" y2="246" stroke="#dbe3eb" stroke-width="1"/>
+<rect class="median" x="188" y="219" width="31.0226" height="20" rx="7.0000" fill="#607993" fill-opacity="0.32"/>
+<line x1="217.0577" x2="220.5936" y1="229" y2="229" stroke="#142537" stroke-width="2.5"/>
+<line x1="217.0577" x2="217.0577" y1="224" y2="234" stroke="#142537" stroke-width="2"/>
+<line x1="220.5936" x2="220.5936" y1="224" y2="234" stroke="#142537" stroke-width="2"/>
+<text x="232.5936" y="236" font-size="20" text-anchor="start" fill="#142537" font-weight="700">1.28</text>
+<text x="188" y="268" font-size="17" text-anchor="middle" fill="#485b6e" font-weight="400">0</text>
+<text x="309.5" y="268" font-size="17" text-anchor="middle" fill="#485b6e" font-weight="400">5</text>
+<text x="431" y="268" font-size="17" text-anchor="middle" fill="#485b6e" font-weight="400">10</text>
+<text x="538" y="70" font-size="15" text-anchor="end" fill="#485b6e" font-weight="400">値が小さいほど短時間</text>
+<line x1="22" x2="538" y1="291" y2="291" stroke="#dbe3eb" stroke-width="1"/>
+<text x="22" y="318" font-size="18" text-anchor="start" fill="#485b6e" font-weight="600">Unity 6000.3.11f1 · M2 Max · n=100</text>
+<text x="22" y="345" font-size="18" text-anchor="start" fill="#485b6e" font-weight="400">同期再描画の時間。入力の遅延は含みません。</text>
+</svg>

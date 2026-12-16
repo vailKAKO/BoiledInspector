@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc67b17d9ba94a9a878a72a7a17eae53, type: 3}
+  m_Name: 04 Drawers
+  m_EditorClassIdentifier: Assembly-CSharp::BoiledInspector.Samples.DrawersPage
+  level: 3
+  maxSpeed: 8
+  speed: 2
+  spawnRange: {x: 4, y: 12}
+  health: 65
+  charge: 0.4
+  stamina: 30
+  difficulty: 1
+  weakTo: 9
+  pagedThrough: 2
+  enabledFromTheStart: 1
+  description: 'First line.
+
+    Second line.'
+  outputFolder: Assets
+  notesFile: 
+  displayName: Ember
+  bodyHeight: 1.8
+  jumpHeight: 0.45
+  inputDelay: 0.12
+  spin: 1200
+  targetTag: Player
+  hitLayer: 0
+  startScene: 
+  tint: {r: 0.9, g: 0.4, b: 0.2, a: 1}
+  ability: Frost Nova
+  frameRate: 60
+  item: Weapons/Sword
+  loadout:
+  - Frost Nova
+  rating: 3
