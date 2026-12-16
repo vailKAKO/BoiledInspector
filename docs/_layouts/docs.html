@@ -3,6 +3,7 @@
 {%- assign locale = 'en' -%}
 {%- assign skip = 'Skip to content' -%}
 {%- assign nav_label = 'Documentation' -%}
+{%- assign brand_alt = 'BoiledInspector documentation home' -%}
 {%- assign search_label = 'Find an attribute by name' -%}
 {%- assign search_placeholder = 'e.g. ValueDropdown' -%}
 {%- assign search_empty = 'No matching attributes' -%}
@@ -12,6 +13,7 @@
   {%- assign locale = 'ja' -%}
   {%- assign skip = '本文へ移動' -%}
   {%- assign nav_label = 'ドキュメント' -%}
+  {%- assign brand_alt = 'BoiledInspector ドキュメントのトップ' -%}
   {%- assign search_label = '属性名で探す' -%}
   {%- assign search_placeholder = '例：ValueDropdown' -%}
   {%- assign search_empty = '一致する属性がありません' -%}
@@ -43,6 +45,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{{ entry[locale] | escape }} | BoiledInspector</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/branding/mark-light.svg' | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/branding/mark-dark.svg' | relative_url }}" media="(prefers-color-scheme: dark)">
@@ -68,10 +71,12 @@
   <a class="skip" href="#content">{{ skip }}</a>
   <header>
     <div class="wrap header-row">
-      <a class="brand" href="{{ home_path | relative_url }}"><picture class="brand-mark">
-          <source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/branding/mark-dark.svg' | relative_url }}">
-          <img src="{{ '/assets/branding/mark-light.svg' | relative_url }}" width="33" height="32" alt="">
-        </picture><span>BoiledInspector <span class="brand-label">{{ nav_label }}</span></span></a>
+      <a class="brand" href="{{ home_path | relative_url }}">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/branding/BoiledInspector-logo-horizontal-inverse.svg' | relative_url }}">
+          <img src="{{ '/assets/branding/BoiledInspector-logo-horizontal-color.svg' | relative_url }}" width="1538" height="349" alt="{{ brand_alt | escape }}">
+        </picture>
+      </a>
       <ul class="languages" role="list">
         <li><a lang="ja" hreflang="ja" href="{{ ja_path | relative_url }}"{% if locale == 'ja' %} aria-current="page"{% endif %}>日本語</a></li>
         <li><a lang="en" hreflang="en" href="{{ en_path | relative_url }}"{% if locale == 'en' %} aria-current="page"{% endif %}>English</a></li>
