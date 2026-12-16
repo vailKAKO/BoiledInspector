@@ -16,7 +16,7 @@ On attempt 46, Unity stopped responding during setup, before any timings were co
 
 <!-- timings -->
 
-| Fixture | Inspector | Open after warmup | One repaint | First draw · fixture measured first | First draw · fixture measured second | Deferred build | Condition check |
+| Fixture | Inspector | Open after warmup (ms) | One repaint (ms) | First draw · fixture measured first (ms) | First draw · fixture measured second (ms) | Deferred build (ms) | Condition check (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | All 240 fields shown | BoiledInspector | 20.28 (19.67–21.17) | 0.39 (0.36–0.42) | 105.34 (77.19–300.71) | 21.79 (20.63–22.71) | 33.79 (31.52–37.09) | 0.04745 (0.04539–0.04932) |
 | All 240 fields shown | Paid asset | 42.90 (40.84–46.29) | 7.70 (7.34–8.07) | 242.02 (232.65–447.60) | 44.77 (42.70–48.25) | N/A | N/A |

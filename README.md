@@ -71,7 +71,7 @@ Bars show medians. Whiskers show the 10th to 90th percentiles (P10–P90).
 <!-- /charts -->
 
 <!-- timings -->
-| Fixture | Inspector | Open after warmup | One repaint | First draw · fixture measured first | First draw · fixture measured second |
+| Fixture | Inspector | Open after warmup (ms) | One repaint (ms) | First draw · fixture measured first (ms) | First draw · fixture measured second (ms) |
 | --- | --- | ---: | ---: | ---: | ---: |
 | All 240 fields shown | BoiledInspector | 20.28 | 0.39 | 105.34 | 21.79 |
 | All 240 fields shown | Paid asset | 42.90 | 7.70 | 242.02 | 44.77 |
