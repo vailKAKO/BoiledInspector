@@ -770,7 +770,7 @@ namespace BoiledInspector.Editor
                 }
 
                 var preview = AssetPreview.GetAssetPreview(current);
-                hasPreview = preview != null || !AssetPreview.IsLoadingAssetPreview(current.GetInstanceID());
+                hasPreview = preview != null || !AssetPreview.IsLoadingAssetPreview(SerializedReferenceIdentity.Get(current));
                 image.image = preview != null ? preview : AssetPreview.GetMiniThumbnail(current);
             });
             return previewRoot;

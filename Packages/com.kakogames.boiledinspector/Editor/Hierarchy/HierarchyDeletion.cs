@@ -6,6 +6,12 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using HierarchyObjectId = UnityEngine.EntityId;
+#else
+using HierarchyObjectId = System.Int32;
+#endif
+
 namespace BoiledInspector.Editor
 {
 
@@ -56,7 +62,11 @@ namespace BoiledInspector.Editor
         {
             Detach();
             if (!CanDeleteSelection()) return;
+#if UNITY_6000_5_OR_NEWER
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI += OnHierarchyGUI;
+#else
             EditorApplication.hierarchyWindowItemOnGUI += OnHierarchyGUI;
+#endif
             SceneView.duringSceneGui += OnSceneGUI;
             IsRegistered = true;
         }
@@ -64,12 +74,16 @@ namespace BoiledInspector.Editor
         static void Detach()
         {
             if (!IsRegistered) return;
+#if UNITY_6000_5_OR_NEWER
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI -= OnHierarchyGUI;
+#else
             EditorApplication.hierarchyWindowItemOnGUI -= OnHierarchyGUI;
+#endif
             SceneView.duringSceneGui -= OnSceneGUI;
             IsRegistered = false;
         }
 
-        static void OnHierarchyGUI(int id, Rect rect) => HandleCommand();
+        static void OnHierarchyGUI(HierarchyObjectId id, Rect rect) => HandleCommand();
         static void OnSceneGUI(SceneView view) => HandleCommand();
 
         static void HandleCommand()
@@ -95,28 +109,28 @@ namespace BoiledInspector.Editor
 
         sealed class ContextSelection
         {
-            readonly Dictionary<int, (GameObject Object, bool Intercept, HierarchyDecoration Marker)> targets;
+            readonly Dictionary<HierarchyObjectId, (GameObject Object, bool Intercept, HierarchyDecoration Marker)> targets;
 
             public ContextSelection(GameObject[] selected)
             {
-                targets = new Dictionary<int, (GameObject, bool, HierarchyDecoration)>(selected.Length);
+                targets = new Dictionary<HierarchyObjectId, (GameObject, bool, HierarchyDecoration)>(selected.Length);
                 foreach (var item in selected)
                 {
                     item.TryGetComponent<HierarchyDecoration>(out var marker);
-                    targets[item.GetInstanceID()] = (item, CanIntercept(item), marker);
+                    targets[HierarchyRows.GetObjectId(item)] = (item, CanIntercept(item), marker);
                 }
             }
 
             public bool Matches(GameObject context, GameObject[] selected)
             {
                 if (context == null || selected.Length != targets.Count ||
-                    !targets.TryGetValue(context.GetInstanceID(), out var clicked) || !ReferenceEquals(context, clicked.Object))
+                    !targets.TryGetValue(HierarchyRows.GetObjectId(context), out var clicked) || !ReferenceEquals(context, clicked.Object))
                     return false;
-                var seen = new HashSet<int>();
+                var seen = new HashSet<HierarchyObjectId>();
                 foreach (var item in selected)
                 {
                     if (item == null) return false;
-                    var id = item.GetInstanceID();
+                    var id = HierarchyRows.GetObjectId(item);
                     if (!seen.Add(id) || !targets.TryGetValue(id, out var target) ||
                         !ReferenceEquals(target.Object, item) || target.Intercept != CanIntercept(item)) return false;
                     item.TryGetComponent<HierarchyDecoration>(out var marker);

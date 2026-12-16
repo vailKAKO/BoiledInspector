@@ -75,7 +75,7 @@ namespace BoiledInspector.Editor
                 case SerializedPropertyType.Enum: return entry.intValue.ToString();
                 case SerializedPropertyType.Float: return entry.doubleValue.ToString("R");
                 case SerializedPropertyType.Boolean: return entry.boolValue.ToString();
-                case SerializedPropertyType.ObjectReference: return entry.objectReferenceInstanceIDValue.ToString();
+                case SerializedPropertyType.ObjectReference: return SerializedReferenceIdentity.Get(entry).ToString();
                 default: return entry.boxedValue?.ToString() ?? string.Empty;
             }
         }

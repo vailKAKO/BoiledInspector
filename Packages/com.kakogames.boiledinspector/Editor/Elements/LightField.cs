@@ -91,6 +91,9 @@ namespace BoiledInspector.Editor
                     valueText.AddToClassList("ki-light__value");
 
                     valueText.AddToClassList("ki-light__value--popup");
+#if UNITY_2023_1 || UNITY_2023_2
+                    valueText.style.height = 19f;
+#endif
                     valueText.RegisterCallback(ValueGeometryChanged);
                     value = valueText;
                     break;
@@ -306,7 +309,7 @@ namespace BoiledInspector.Editor
             if (activated || ReferenceEquals(fittedLabel, label)) return;
             fittedLabel = label;
             var labelHeight = Mathf.Round(MeasureTextSize(label ?? string.Empty, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).y);
-#if UNITY_2022_3
+#if UNITY_2022_3 || UNITY_2023_2
             labelHeight = Mathf.Max(UsualLabelHeight, labelHeight);
 #endif
             if (labelHeight == fittedLabelHeight) return;

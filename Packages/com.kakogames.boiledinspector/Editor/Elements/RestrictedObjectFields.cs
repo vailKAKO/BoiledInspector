@@ -50,7 +50,7 @@ namespace BoiledInspector.Editor
             FieldLabels.Apply(field, context.Scope, context.Label == null, context.ExplicitLabelWidth);
 
             var holding = false;
-            var shownId = 0;
+            var shownId = SerializedReferenceIdentity.Get(property);
             var shownMixed = false;
             Object[] mixedValues = null;
             Object ReadTarget(int index) => context.Scope.OwnerType.IsInstanceOfType(context.Scope.Owner.Get(index))
@@ -77,7 +77,7 @@ namespace BoiledInspector.Editor
                     valid = CheckLocations(current, true);
                     locationVersion = context.Tree.DataVersion;
                 }
-                shownId = current.objectReferenceInstanceIDValue;
+                shownId = SerializedReferenceIdentity.Get(current);
                 shownMixed = field.showMixedValue;
                 if (!shownMixed) return;
                 mixedValues ??= new Object[targets.Length];
@@ -87,7 +87,7 @@ namespace BoiledInspector.Editor
             bool MatchesDisplay(SerializedProperty current)
             {
                 if (!valid || current == null || current.propertyType != SerializedPropertyType.ObjectReference ||
-                    shownId != current.objectReferenceInstanceIDValue ||
+                    shownId != SerializedReferenceIdentity.Get(current) ||
                     shownMixed != current.hasMultipleDifferentValues || !CheckLocations(current, false)) return false;
                 if (!shownMixed) return true;
                 for (var i = 0; i < targets.Length; i++)

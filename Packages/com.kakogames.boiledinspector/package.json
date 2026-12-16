@@ -1,7 +1,7 @@
 {
   "name": "com.kakogames.boiledinspector",
   "displayName": "BoiledInspector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "unity": "2022.3",
   "unityRelease": "62f1",
   "description": "Attribute-driven inspector for Unity, built on UI Toolkit. Groups, conditions, tables, searchable dropdowns, buttons and more, declared with attributes on your fields and methods.",

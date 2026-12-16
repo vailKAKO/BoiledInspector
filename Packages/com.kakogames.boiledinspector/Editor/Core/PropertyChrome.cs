@@ -13,6 +13,11 @@ namespace BoiledInspector.Editor
         const string OverrideClass = "ki-override";
 
         static readonly MethodInfo FillPropertyContextMenu = FindFillMethod();
+        static readonly ParameterInfo[] FillParameters = FillPropertyContextMenu?.GetParameters();
+        static readonly bool UsesLegacyMenu = FillParameters is { Length: 4 } &&
+            FillParameters[1].ParameterType == typeof(SerializedProperty) &&
+            FillParameters[2].ParameterType == typeof(GenericMenu) &&
+            FillParameters[3].ParameterType == typeof(VisualElement);
 
         static MethodInfo FindFillMethod()
         {
@@ -153,37 +158,29 @@ namespace BoiledInspector.Editor
             }
         }
 
-#if UNITY_2022_3
         static readonly FieldInfo ContextualPropertyMenu = typeof(EditorApplication).GetField(
             "contextualPropertyMenu", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
         static bool CanRecoverOutsideOnGui(TargetInvocationException exception) =>
             Event.current == null && exception.InnerException is NullReferenceException failure &&
             failure.TargetSite == FillPropertyContextMenu;
-#endif
 
         internal static GenericMenu BuildUnityMenu(SerializedProperty property)
         {
             if (FillPropertyContextMenu == null) return null;
-#if UNITY_2022_3
             GenericMenu outsideImGuiMenu = null;
-#endif
             try
             {
-                var parameters = FillPropertyContextMenu.GetParameters();
-                var arguments = new object[parameters.Length];
+                var arguments = new object[FillParameters.Length];
                 arguments[0] = property;
-                for (var i = 1; i < parameters.Length; i++)
+                for (var i = 1; i < FillParameters.Length; i++)
                 {
-                    var parameter = parameters[i];
-#if UNITY_2022_3
-                    if (Event.current == null && parameter.ParameterType == typeof(GenericMenu) &&
-                        parameter.Name == "menu")
+                    var parameter = FillParameters[i];
+                    if (i == 2 && UsesLegacyMenu && Event.current == null)
                     {
                         arguments[i] = outsideImGuiMenu = new GenericMenu();
                         continue;
                     }
-#endif
                     arguments[i] = parameter.HasDefaultValue ? parameter.DefaultValue
                         : parameter.ParameterType == typeof(bool) ? parameter.Name == "isEnabled"
                         : null;
@@ -192,7 +189,6 @@ namespace BoiledInspector.Editor
                 return FillPropertyContextMenu.Invoke(null, arguments) as GenericMenu;
             }
 
-#if UNITY_2022_3
             catch (TargetInvocationException e) when (outsideImGuiMenu != null && CanRecoverOutsideOnGui(e))
             {
                 if (GUI.enabled && ContextualPropertyMenu?.GetValue(null) is EditorApplication.SerializedPropertyCallbackFunction callbacks)
@@ -203,7 +199,6 @@ namespace BoiledInspector.Editor
                 }
                 return outsideImGuiMenu.GetItemCount() != 0 ? outsideImGuiMenu : null;
             }
-#endif
             catch (Exception e) when (e is TargetInvocationException || e is ArgumentException || e is TargetParameterCountException)
             {
                 return null;

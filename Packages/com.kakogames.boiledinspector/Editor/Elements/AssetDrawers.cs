@@ -203,7 +203,7 @@ namespace BoiledInspector.Editor
                         {
                             using var item = field.GetArrayElementAtIndex(index);
                             if (item.propertyType != SerializedPropertyType.ObjectReference || item.objectReferenceValue != null ||
-                                item.objectReferenceInstanceIDValue != 0) return false;
+                                SerializedReferenceIdentity.Get(item) != default) return false;
                             field.DeleteArrayElementAtIndex(index);
                         }
                         if (field.arraySize != size - 1) return false;

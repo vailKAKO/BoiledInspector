@@ -2,7 +2,24 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## [0.1.0] - Unreleased
+## [0.1.2] - 2026-12-16
+
+- Fixed rows drawing outside their list during animated reordering in Unity 6.0 through 6.2. These versions now use the same clipping as Unity 2022.3.
+- BoiledInspector now checks the Unity method's parameter list rather than the Unity version to decide whether the standard property menu needs legacy handling.
+- Fixed a one-pixel row shift when the input control appears for enum fields in Unity 2023.1 and 2023.2, and for toggles with Japanese labels in Unity 2023.2.
+- On Unity 6.5 and later, BoiledInspector uses Unity's `EntityId` for object references, the Hierarchy, and edit previews. The existing data format is unchanged.
+- Preserved the existing icons and text styling with the new `HelpBox` layout in Unity 6.5 and later.
+
+
+## [0.1.1] - 2026-12-16
+
+- Added support for Unity 2022.3.62f1 and updated the minimum version used by Package Manager.
+- On Unity 2022.3, fields marked `[SceneObjectsOnly]` no longer show a drop highlight when a Prefab asset is dragged over them.
+- Reattaching an Inspector that has finished building no longer restarts the build when nothing is pending.
+- Inspector messages now use images that don't require an SVG importer.
+- Fixed rows drawing outside their list during animated reordering in Unity 2022.3.
+
+## [0.1.0] - 2026-12-16
 
 First working version.
 

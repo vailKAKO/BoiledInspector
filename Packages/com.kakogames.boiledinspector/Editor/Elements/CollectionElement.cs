@@ -916,7 +916,7 @@ namespace BoiledInspector.Editor
             }
 
             ConfigureListOptions(settings);
-#if UNITY_2022_3
+#if !UNITY_6000_3_OR_NEWER
             if (draggable && settings?.ReorderMode == ListReorderMode.Animated)
                 Body.usageHints |= UsageHints.GroupTransform;
 #endif

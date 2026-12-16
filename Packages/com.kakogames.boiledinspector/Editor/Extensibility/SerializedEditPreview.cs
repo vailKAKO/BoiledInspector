@@ -191,8 +191,8 @@ namespace BoiledInspector.Editor
                 field.numericType == SerializedPropertyNumericType.Int32 && field.intValue == (int)expected;
             if (field.propertyType != SerializedPropertyType.ObjectReference) return false;
             var target = (ScriptableObject)expected;
-            if (ReferenceEquals(target, null)) return field.objectReferenceInstanceIDValue == 0;
-            return target != null && field.objectReferenceInstanceIDValue == target.GetInstanceID();
+            if (ReferenceEquals(target, null)) return SerializedReferenceIdentity.Get(field) == default;
+            return target != null && SerializedReferenceIdentity.Get(field) == SerializedReferenceIdentity.Get(target);
         }
 
         static bool CanStage(ScriptableObject owner, SerializedProperty field, Change change)

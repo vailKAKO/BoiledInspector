@@ -94,7 +94,8 @@
     align-items: center;
 }
 
-.ki-infobox > .unity-help-box__icon {
+.ki-infobox > .unity-help-box__icon,
+.ki-infobox > .unity-help-box__top-container > .unity-help-box__icon {
     min-width: 14px;
     min-height: 14px;
     width: 14px;
@@ -103,7 +104,8 @@
     -unity-background-image-tint-color: var(--ki-accent);
 }
 
-.ki-infobox > .unity-help-box__label {
+.ki-infobox > .unity-help-box__label,
+.ki-infobox > .unity-help-box__top-container > .unity-help-box__label {
     font-size: 12px;
     margin: 0;
     padding: 0;
@@ -1107,13 +1109,18 @@
 
 .ki-infobox--warn { border-left-color: var(--ki-warn); background-color: var(--ki-warn-soft); }
 .ki-infobox--error { border-left-color: var(--ki-error); background-color: var(--ki-error-soft); }
-.ki-infobox--warn > .unity-help-box__icon { -unity-background-image-tint-color: var(--ki-warn); }
-.ki-infobox--error > .unity-help-box__icon { -unity-background-image-tint-color: var(--ki-error); }
+.ki-infobox--warn > .unity-help-box__icon,
+.ki-infobox--warn > .unity-help-box__top-container > .unity-help-box__icon { -unity-background-image-tint-color: var(--ki-warn); }
+.ki-infobox--error > .unity-help-box__icon,
+.ki-infobox--error > .unity-help-box__top-container > .unity-help-box__icon { -unity-background-image-tint-color: var(--ki-error); }
 
 .ki-collection__foldout { -unity-font-style: bold; }
 .ki-collection__add { width: 20px; }
 .ki-list__row--complex { border-bottom-width: 1px; border-bottom-color: var(--ki-line); }
 
-.ki-infobox--info > .unity-help-box__icon { background-image: url("Icons/info.png"); }
-.ki-infobox--warn > .unity-help-box__icon { background-image: url("Icons/warning.png"); }
-.ki-infobox--error > .unity-help-box__icon { background-image: url("Icons/error.png"); }
+.ki-infobox--info > .unity-help-box__icon,
+.ki-infobox--info > .unity-help-box__top-container > .unity-help-box__icon { background-image: url("Icons/info.png"); }
+.ki-infobox--warn > .unity-help-box__icon,
+.ki-infobox--warn > .unity-help-box__top-container > .unity-help-box__icon { background-image: url("Icons/warning.png"); }
+.ki-infobox--error > .unity-help-box__icon,
+.ki-infobox--error > .unity-help-box__top-container > .unity-help-box__icon { background-image: url("Icons/error.png"); }

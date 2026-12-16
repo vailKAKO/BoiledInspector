@@ -5,6 +5,12 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+#if UNITY_6000_5_OR_NEWER
+using HierarchyObjectId = UnityEngine.EntityId;
+#else
+using HierarchyObjectId = System.Int32;
+#endif
+
 namespace BoiledInspector.Editor
 {
 
@@ -43,14 +49,18 @@ namespace BoiledInspector.Editor
             { Toggle = toggle; Cover = cover; IconsX = iconsX; IconCount = iconCount; }
         }
 
-        static readonly Dictionary<int, Row> Rows = new Dictionary<int, Row>();
+        static readonly Dictionary<HierarchyObjectId, Row> Rows = new Dictionary<HierarchyObjectId, Row>();
         static readonly List<GameObject> Roots = new List<GameObject>();
         static readonly List<WorkItem> Work = new List<WorkItem>();
         static readonly List<Component> Components = new List<Component>();
-        static readonly List<int> StaleIds = new List<int>();
+        static readonly List<HierarchyObjectId> StaleIds = new List<HierarchyObjectId>();
         static readonly Dictionary<Type, Texture> ComponentIcons = new Dictionary<Type, Texture>();
         static readonly Dictionary<string, float> NameWidths = new Dictionary<string, float>(StringComparer.Ordinal);
+#if UNITY_6000_5_OR_NEWER
+        static readonly HashSet<SceneHandle> Scenes = new HashSet<SceneHandle>();
+#else
         static readonly HashSet<int> Scenes = new HashSet<int>();
+#endif
         static GUIStyle headerStyle;
         static GUIStyle selectionStyle;
         static GUIStyle hoverStyle;
@@ -76,8 +86,13 @@ namespace BoiledInspector.Editor
             if (enabled != IsRegistered)
             {
                 IsRegistered = enabled;
+#if UNITY_6000_5_OR_NEWER
+                if (enabled) EditorApplication.hierarchyWindowItemByEntityIdOnGUI += DrawRow;
+                else EditorApplication.hierarchyWindowItemByEntityIdOnGUI -= DrawRow;
+#else
                 if (enabled) EditorApplication.hierarchyWindowItemOnGUI += DrawRow;
                 else EditorApplication.hierarchyWindowItemOnGUI -= DrawRow;
+#endif
             }
             var needsCache = settings.ShowHierarchyComponentIcons || settings.ShowHierarchyDecorations || settings.ShowHierarchyTreeLines;
             if (needsCache != caching)
@@ -140,11 +155,16 @@ namespace BoiledInspector.Editor
                         return;
                     case ObjectChangeKind.ChangeGameObjectOrComponentProperties:
                         stream.GetChangeGameObjectOrComponentPropertiesEvent(i, out var change);
+#if UNITY_6000_5_OR_NEWER
+                        if (Rows.ContainsKey(change.entityId) || EditorUtility.EntityIdToObject(change.entityId) is Light)
+                        { InvalidateCache(); return; }
+#else
                         if (Rows.ContainsKey(change.instanceId)) { InvalidateCache(); return; }
 #if UNITY_6000_3_OR_NEWER
                         if (EditorUtility.EntityIdToObject(change.instanceId) is Light) { InvalidateCache(); return; }
 #else
                         if (EditorUtility.InstanceIDToObject(change.instanceId) is Light) { InvalidateCache(); return; }
+#endif
 #endif
                         break;
                 }
@@ -231,7 +251,7 @@ namespace BoiledInspector.Editor
         {
             VisitedObjectCount++;
             var gameObject = item.Object;
-            var id = gameObject.GetInstanceID();
+            var id = GetObjectId(gameObject);
             if (!Rows.TryGetValue(id, out var row))
             {
                 row = new Row { Object = gameObject };
@@ -285,7 +305,14 @@ namespace BoiledInspector.Editor
             return icon;
         }
 
-        internal static bool HasNextVisibleSibling(Transform transform) => Rows[transform.gameObject.GetInstanceID()].HasNextSibling;
+        internal static HierarchyObjectId GetObjectId(GameObject gameObject) =>
+#if UNITY_6000_5_OR_NEWER
+            gameObject.GetEntityId();
+#else
+            gameObject.GetInstanceID();
+#endif
+
+        internal static bool HasNextVisibleSibling(Transform transform) => Rows[GetObjectId(transform.gameObject)].HasNextSibling;
 
         internal static ControlLayout GetControlLayout(Rect rect, float nameWidth, int icons, bool toggle)
         {
@@ -301,14 +328,14 @@ namespace BoiledInspector.Editor
             return new ControlLayout(toggleRect, new Rect(coverStart, rect.y, Mathf.Max(0f, rect.xMax - coverStart), rect.height), iconsX, count);
         }
 
-        internal static void DrawRow(int instanceId, Rect rect)
+        internal static void DrawRow(HierarchyObjectId id, Rect rect)
         {
             EnsureCache();
-            Rows.TryGetValue(instanceId, out var row);
+            Rows.TryGetValue(id, out var row);
 #if UNITY_6000_3_OR_NEWER
-            var gameObject = row != null ? row.Object : EditorUtility.EntityIdToObject(instanceId) as GameObject;
+            var gameObject = row != null ? row.Object : EditorUtility.EntityIdToObject(id) as GameObject;
 #else
-            var gameObject = row != null ? row.Object : EditorUtility.InstanceIDToObject(instanceId) as GameObject;
+            var gameObject = row != null ? row.Object : EditorUtility.InstanceIDToObject(id) as GameObject;
 #endif
             if (gameObject == null) return;
             var settings = BoiledInspectorSettings.instance;
