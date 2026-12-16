@@ -916,6 +916,10 @@ namespace BoiledInspector.Editor
             }
 
             ConfigureListOptions(settings);
+#if UNITY_2022_3
+            if (draggable && settings?.ReorderMode == ListReorderMode.Animated)
+                Body.usageHints |= UsageHints.GroupTransform;
+#endif
             Initialize();
         }
 

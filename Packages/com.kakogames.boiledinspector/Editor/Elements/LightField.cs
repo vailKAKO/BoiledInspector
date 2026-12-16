@@ -306,6 +306,9 @@ namespace BoiledInspector.Editor
             if (activated || ReferenceEquals(fittedLabel, label)) return;
             fittedLabel = label;
             var labelHeight = Mathf.Round(MeasureTextSize(label ?? string.Empty, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).y);
+#if UNITY_2022_3
+            labelHeight = Mathf.Max(UsualLabelHeight, labelHeight);
+#endif
             if (labelHeight == fittedLabelHeight) return;
             fittedLabelHeight = labelHeight;
 

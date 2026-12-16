@@ -17,6 +17,11 @@ namespace BoiledInspector.Editor
         int selectionSize = -1;
         MethodInfo selectionChanged;
         MethodInfo selectionConfirmed;
+        bool watchingSelectionWindow;
+#if !UNITY_6000_0_OR_NEWER
+        static Action selectionWindowChanged;
+        static EditorWindow previousSelectionWindow;
+#endif
 
         protected void ConfigureListOptions(ListDrawerSettingsAttribute settings)
         {
@@ -25,12 +30,8 @@ namespace BoiledInspector.Editor
             EnableInClassList("ki-list--borderless", !settings.ShowBorder);
             if (settings.SelectionMode == ListSelectionMode.None) return;
             selection = new HashSet<int>();
-            RegisterCallback<AttachToPanelEvent>(_ =>
-            {
-                EditorWindow.windowFocusChanged += RefreshSelectionFocus;
-                RefreshSelectionFocus();
-            });
-            RegisterCallback<DetachFromPanelEvent>(_ => EditorWindow.windowFocusChanged -= RefreshSelectionFocus);
+            RegisterCallback<AttachToPanelEvent>(_ => StartWatchingSelectionWindow());
+            RegisterCallback<DetachFromPanelEvent>(_ => StopWatchingSelectionWindow());
             RegisterCallback<FocusInEvent>(evt => SetSelectionFocus(evt.target as VisualElement));
             RegisterCallback<FocusOutEvent>(evt => SetSelectionFocus(evt.relatedTarget as VisualElement));
             var layout = TypeLayout.Get(Context.Scope.OwnerType);
@@ -105,6 +106,49 @@ namespace BoiledInspector.Editor
                 if (current is RowChrome.Grip || current is RowChrome.RemoveMark || current is Button) return true;
             return false;
         }
+
+        void StartWatchingSelectionWindow()
+        {
+            if (watchingSelectionWindow) return;
+            watchingSelectionWindow = true;
+#if UNITY_6000_0_OR_NEWER
+            EditorWindow.windowFocusChanged += RefreshSelectionFocus;
+#else
+            if (selectionWindowChanged == null)
+            {
+                previousSelectionWindow = EditorWindow.focusedWindow;
+                EditorApplication.update += WatchSelectionWindow;
+            }
+            selectionWindowChanged += RefreshSelectionFocus;
+#endif
+            RefreshSelectionFocus();
+        }
+
+        void StopWatchingSelectionWindow()
+        {
+            if (!watchingSelectionWindow) return;
+            watchingSelectionWindow = false;
+#if UNITY_6000_0_OR_NEWER
+            EditorWindow.windowFocusChanged -= RefreshSelectionFocus;
+#else
+            selectionWindowChanged -= RefreshSelectionFocus;
+            if (selectionWindowChanged == null)
+            {
+                EditorApplication.update -= WatchSelectionWindow;
+                previousSelectionWindow = null;
+            }
+#endif
+        }
+
+#if !UNITY_6000_0_OR_NEWER
+        static void WatchSelectionWindow()
+        {
+            var focusedWindow = EditorWindow.focusedWindow;
+            if (ReferenceEquals(previousSelectionWindow, focusedWindow)) return;
+            previousSelectionWindow = focusedWindow;
+            selectionWindowChanged?.Invoke();
+        }
+#endif
 
         void RefreshSelectionFocus()
         {

@@ -13,7 +13,7 @@
 
 [ドキュメント](https://vailkako.github.io/BoiledInspector/index.ja.html)
 
-BoiledInspector は Unity 6 向けの無料のインスペクター拡張です。MIT ライセンスで利用できます。
+BoiledInspector は Unity 向けの無料のインスペクター拡張です。MIT ライセンスで利用できます。
 
 フィールドやメソッドに属性を付けると、カスタムエディタを書かずに表示条件、ボタン、グループ、表、検索付きのドロップダウンを指定できます。描画には UI Toolkit を使っています。
 
@@ -123,7 +123,7 @@ Unity エディタのダークテーマで撮影しました。画像を選ぶ�
 
 ## Requirements
 
-Unity 6 (6000.0) 以降が対象です。開発とテストには 6000.3 を使っています。
+Unity 2022.3.62f1 以降に対応しています。Unity 6 でも動作を確認しました。
 
 <a id="導入"></a>
 <a id="install"></a>

@@ -1114,6 +1114,6 @@
 .ki-collection__add { width: 20px; }
 .ki-list__row--complex { border-bottom-width: 1px; border-bottom-color: var(--ki-line); }
 
-.ki-infobox--info > .unity-help-box__icon { background-image: url("Icons/info.svg"); }
-.ki-infobox--warn > .unity-help-box__icon { background-image: url("Icons/warning.svg"); }
-.ki-infobox--error > .unity-help-box__icon { background-image: url("Icons/error.svg"); }
+.ki-infobox--info > .unity-help-box__icon { background-image: url("Icons/info.png"); }
+.ki-infobox--warn > .unity-help-box__icon { background-image: url("Icons/warning.png"); }
+.ki-infobox--error > .unity-help-box__icon { background-image: url("Icons/error.png"); }

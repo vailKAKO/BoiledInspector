@@ -121,24 +121,31 @@ namespace BoiledInspector.Editor
             {
 
                 var display = field.Q(className: ObjectField.objectUssClassName);
-                bool RejectAssetDrag(EventBase evt)
+                bool RejectAssetDrag(EventBase evt, Vector2 mousePosition)
                 {
-                    if (!field.enabledInHierarchy || display == null || !(evt.target is VisualElement target) ||
-                        target != display && !display.Contains(target)) return false;
+                    if (!field.enabledInHierarchy || display == null || !(evt.target is VisualElement target)) return false;
+                    var overDisplay = target == display || display.Contains(target);
+#if !UNITY_6000_0_OR_NEWER
+                    overDisplay |= target == field && display.worldBound.Contains(mousePosition);
+#endif
+                    if (!overDisplay) return false;
                     var references = DragAndDrop.objectReferences;
                     if (references.Length == 0) return false;
                     foreach (var reference in references)
                         if (reference == null || !EditorUtility.IsPersistent(reference)) return false;
 
                     DragAndDrop.visualMode = DragAndDropVisualMode.Rejected;
+#if !UNITY_6000_0_OR_NEWER
+                    evt.PreventDefault();
+#endif
                     evt.StopImmediatePropagation();
                     return true;
                 }
 
-                field.RegisterCallback<DragUpdatedEvent>(evt => RejectAssetDrag(evt), TrickleDown.TrickleDown);
+                field.RegisterCallback<DragUpdatedEvent>(evt => RejectAssetDrag(evt, evt.mousePosition), TrickleDown.TrickleDown);
                 field.RegisterCallback<DragPerformEvent>(evt =>
                 {
-                    if (!RejectAssetDrag(evt)) StartInput();
+                    if (!RejectAssetDrag(evt, evt.mousePosition)) StartInput();
                 }, TrickleDown.TrickleDown);
             }
             else field.RegisterCallback<DragPerformEvent>(_ => StartInput(), TrickleDown.TrickleDown);

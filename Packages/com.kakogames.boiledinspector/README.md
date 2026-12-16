@@ -4,7 +4,7 @@
 
 [日本語](README.ja.md)
 
-BoiledInspector is a free, MIT-licensed Inspector extension for Unity 6.
+BoiledInspector is a free, MIT-licensed Inspector extension for Unity.
 
 Use attributes on fields and methods to set visibility conditions, add buttons, group related settings, and build tables and searchable dropdowns. BoiledInspector draws the Inspector with UI Toolkit, so you don't need a custom editor.
 
@@ -53,7 +53,7 @@ Use the Showcase sample to try fields with visibility conditions, searchable tab
 
 ## Requirements
 
-The package declares Unity 6 (6000.0) as its minimum version. This release was tested on Unity 6000.3 on macOS.
+Requires Unity 2022.3.62f1 or later. Also tested on Unity 6.
 
 <a id="install"></a>
 

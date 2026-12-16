@@ -153,9 +153,21 @@ namespace BoiledInspector.Editor
             }
         }
 
+#if UNITY_2022_3
+        static readonly FieldInfo ContextualPropertyMenu = typeof(EditorApplication).GetField(
+            "contextualPropertyMenu", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+        static bool CanRecoverOutsideOnGui(TargetInvocationException exception) =>
+            Event.current == null && exception.InnerException is NullReferenceException failure &&
+            failure.TargetSite == FillPropertyContextMenu;
+#endif
+
         internal static GenericMenu BuildUnityMenu(SerializedProperty property)
         {
             if (FillPropertyContextMenu == null) return null;
+#if UNITY_2022_3
+            GenericMenu outsideImGuiMenu = null;
+#endif
             try
             {
                 var parameters = FillPropertyContextMenu.GetParameters();
@@ -164,6 +176,14 @@ namespace BoiledInspector.Editor
                 for (var i = 1; i < parameters.Length; i++)
                 {
                     var parameter = parameters[i];
+#if UNITY_2022_3
+                    if (Event.current == null && parameter.ParameterType == typeof(GenericMenu) &&
+                        parameter.Name == "menu")
+                    {
+                        arguments[i] = outsideImGuiMenu = new GenericMenu();
+                        continue;
+                    }
+#endif
                     arguments[i] = parameter.HasDefaultValue ? parameter.DefaultValue
                         : parameter.ParameterType == typeof(bool) ? parameter.Name == "isEnabled"
                         : null;
@@ -172,6 +192,18 @@ namespace BoiledInspector.Editor
                 return FillPropertyContextMenu.Invoke(null, arguments) as GenericMenu;
             }
 
+#if UNITY_2022_3
+            catch (TargetInvocationException e) when (outsideImGuiMenu != null && CanRecoverOutsideOnGui(e))
+            {
+                if (GUI.enabled && ContextualPropertyMenu?.GetValue(null) is EditorApplication.SerializedPropertyCallbackFunction callbacks)
+                {
+                    if (outsideImGuiMenu.GetItemCount() != 0) outsideImGuiMenu.AddSeparator("");
+                    try { callbacks.DynamicInvoke(outsideImGuiMenu, property); }
+                    catch (TargetInvocationException) { return null; }
+                }
+                return outsideImGuiMenu.GetItemCount() != 0 ? outsideImGuiMenu : null;
+            }
+#endif
             catch (Exception e) when (e is TargetInvocationException || e is ArgumentException || e is TargetParameterCountException)
             {
                 return null;

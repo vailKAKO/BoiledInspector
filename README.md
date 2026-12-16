@@ -13,7 +13,7 @@
 
 [Documentation](https://vailkako.github.io/BoiledInspector/)
 
-BoiledInspector is a free, MIT-licensed Inspector extension for Unity 6.
+BoiledInspector is a free, MIT-licensed Inspector extension for Unity.
 
 Use attributes on fields and methods to set visibility conditions, add buttons, group related settings, and build tables and searchable dropdowns. BoiledInspector draws the Inspector with UI Toolkit, so you don't need a custom editor.
 
@@ -115,7 +115,7 @@ The [showcase gallery](docs/showcase.md) includes full pages, the Showcase Windo
 
 ## Requirements
 
-Unity 6 (6000.0) or later. Development and testing use 6000.3.
+Requires Unity 2022.3.62f1 or later. Also tested on Unity 6.
 
 <a id="install"></a>
 

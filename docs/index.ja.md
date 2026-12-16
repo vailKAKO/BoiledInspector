@@ -2,7 +2,9 @@
 
 [English](index.md)
 
-Unity 6 向けのインスペクター拡張 BoiledInspector の使い方をまとめています。
+Unity 向けのインスペクター拡張 BoiledInspector の使い方をまとめています。
+
+Unity 2022.3.62f1 以降に対応しています。Unity 6 でも動作を確認しました。
 
 - [属性一覧](attributes.ja.md)<br>
   属性の用途とコード例

@@ -251,6 +251,7 @@ namespace BoiledInspector.Editor
             root.RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 Undo.undoRedoPerformed += RefreshAfterUndo;
+                if (pending.Count == 0) PauseIdlePump();
                 var scroll = Root.GetFirstAncestorOfType<ScrollView>();
                 if (scroll != null) WatchScroll(scroll);
             });

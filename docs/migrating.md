@@ -2,7 +2,7 @@
 
 # Migrate to BoiledInspector
 
-BoiledInspector is a free, MIT-licensed Unity 6 Inspector extension. Attributes control when fields appear and let you add buttons, groups, tables, and searchable dropdowns.
+BoiledInspector is a free, MIT-licensed Unity Inspector extension. Attributes control when fields appear and let you add buttons, groups, tables, and searchable dropdowns.
 
 BoiledInspector supports migration from Odin.
 
